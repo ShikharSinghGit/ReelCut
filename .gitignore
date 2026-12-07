@@ -1,0 +1,17 @@
+node_modules
+.next
+out
+dist
+coverage
+playwright-report
+test-results
+*.tsbuildinfo
+.env*
+!.env.example
+.DS_Store
+
+# Runtime assets copied from node_modules at build time (scripts/copy-assets.mjs)
+apps/web/public/ffmpeg/
+apps/web/public/ort/
+apps/web/public/fonts/
+tests/.cache/

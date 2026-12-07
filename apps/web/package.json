@@ -1,0 +1,47 @@
+{
+  "name": "@reelai/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/copy-assets.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/copy-assets.mjs",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ffmpeg/core": "0.12.10",
+    "@huggingface/transformers": "^4.3.2",
+    "@reelai/ai-engine": "workspace:*",
+    "@reelai/animation-engine": "workspace:*",
+    "@reelai/audio-engine": "workspace:*",
+    "@reelai/effects-library": "workspace:*",
+    "@reelai/export-engine": "workspace:*",
+    "@reelai/ml-engine": "workspace:*",
+    "@reelai/render-engine": "workspace:*",
+    "@reelai/shared-types": "workspace:*",
+    "@reelai/storage-engine": "workspace:*",
+    "@reelai/timeline-engine": "workspace:*",
+    "@reelai/video-engine": "workspace:*",
+    "@tanstack/react-query": "^5.108.5",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "geist": "^1.9.2",
+    "lucide-react": "^1.88.0",
+    "motion": "^15.0.1",
+    "next": "^16.5.0",
+    "radix-ui": "^1.8.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

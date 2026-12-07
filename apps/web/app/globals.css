@@ -1,0 +1,122 @@
+@import 'tailwindcss';
+
+/*
+ * ReelAI Studio design tokens. Every colour, radius, shadow and type size the
+ * UI uses comes from here, so the theme changes in one place.
+ * Contrast targets: body text 7:1 or better, muted text 4.5:1 or better on --color-panel.
+ */
+@theme {
+  /* Surfaces, darkest to lightest */
+  --color-bg: #04050b;
+  --color-bg-raised: #080a14;
+  --color-panel: #0c0f1d;
+  --color-panel-2: #111529;
+  --color-panel-3: #171c36;
+  --color-line: #1c2242;
+  --color-line-strong: #2b3264;
+
+  /* Text */
+  --color-fg: #e8eaf6;
+  --color-fg-muted: #a1a7c9;
+  --color-fg-subtle: #7d84aa;
+
+  /* Brand */
+  --color-accent: #8b5cf6;
+  --color-accent-strong: #7c3aed;
+  --color-accent-soft: #b9a3ff;
+  --color-accent-ink: #ffffff;
+  --color-cyan: #22d3ee;
+  --color-cyan-soft: #7ee8f8;
+
+  /* Status */
+  --color-danger: #fb5f7c;
+  --color-warning: #fbbf24;
+  --color-success: #34d399;
+
+  /* Type */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, 'SF Mono', monospace;
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  /* Radii: compact, tool-like */
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+
+  /* Depth */
+  --shadow-panel: 0 1px 0 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -16px rgb(0 0 0 / 0.8);
+  --shadow-glow: 0 0 0 1px rgb(139 92 246 / 0.45), 0 0 22px -4px rgb(139 92 246 / 0.55);
+  --shadow-glow-cyan: 0 0 0 1px rgb(34 211 238 / 0.4), 0 0 20px -6px rgb(34 211 238 / 0.5);
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-line: #3a4380;
+    --color-line-strong: #5a64b0;
+    --color-fg-muted: #cfd3ee;
+    --color-fg-subtle: #b5bade;
+    --color-accent-soft: #d6c9ff;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-bg);
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  ::selection {
+    background: rgb(139 92 246 / 0.45);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 2px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+}
+
+@layer components {
+  /* Glass is reserved for floating and hero surfaces only. */
+  .glass {
+    background: linear-gradient(180deg, rgb(23 28 54 / 0.72), rgb(12 15 29 / 0.72));
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+  .neon-edge {
+    box-shadow: var(--shadow-glow);
+  }
+  .grid-backdrop {
+    background-image:
+      linear-gradient(rgb(139 92 246 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(139 92 246 / 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--color-panel-2) 25%, var(--color-panel-3) 50%, var(--color-panel-2) 75%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
